@@ -1,16 +1,21 @@
-## Hi there 👋
+# ADVISTAMA PRINTING — Website GitHub Pages
 
-<!--
-**advistamaprinting/advistamaprinting** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Website statis responsif (HTML, CSS, JavaScript) untuk ADVISTAMA PRINTING.
 
-Here are some ideas to get you started:
+## Identitas dan kontak yang sudah dipasang
+- Logo: `assets/advistama-logo.png`
+- WhatsApp: 0838 9953 9969
+- Alamat: Jl. Menjangan III, Pd. Ranji, Kec. Ciputat Tim., Kota Tangerang Selatan, Banten 15412
+- Google Maps: https://share.google/bVJM42HXBQYSeOJCy
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Upload ke GitHub Pages
+1. Ekstrak ZIP ini.
+2. Buka repository GitHub Anda (atau buat repository baru bernama `advistama-printing`).
+3. Upload **seluruh isi folder** ini ke bagian utama/root repository. Pastikan `index.html`, `style.css`, `script.js`, dan folder `assets` berada langsung di root.
+4. Buka **Settings → Pages**.
+5. Pada **Build and deployment**, pilih **Deploy from a branch**.
+6. Pilih branch `main` dan folder `/(root)`, lalu klik **Save**.
+7. Tunggu proses publikasi, lalu buka alamat GitHub Pages yang ditampilkan.
+
+## Catatan
+Website ini merupakan katalog/promosi dan pengarah pesanan ke WhatsApp. Belum dilengkapi keranjang belanja, pembayaran online, akun pelanggan, atau kalkulator harga otomatis.
