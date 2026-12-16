@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://advistamaprinting.github.io/advistamaprinting/sitemap.xml
