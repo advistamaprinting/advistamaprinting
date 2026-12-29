@@ -60,3 +60,69 @@ nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
 }));
 document.getElementById("year").textContent = new Date().getFullYear();
 renderFilters(); renderProducts();
+
+// === TESTIMONI GOOGLE ADVISTAMA PRINTING ===
+(() => {
+  const reviews = [
+    {name:"Erlangga Purwandoyo",date:"",tag:"Cetak Brosur",quote:"Respons cepat, hasil cetak brosur bagus dan diantar ke rumah pula!",source:"Ulasan Google"},
+    {name:"Goat The Life",date:"9 Desember 2025",tag:"Cetak Map",quote:"Hasil cetaknya baguss banget, harga paling murah dan bakal jadi langganan 🥰",source:"Ulasan Google · Foto hasil cetak disertakan pelanggan"},
+    {name:"Aminah Laksmi",date:"",tag:"Buku Yasin",quote:"Hasilnya sangat memuaskan, bagus dan kuat buatannya. Orangnya amanah.",source:"Ulasan Google"},
+    {name:"Google Local Guide",date:"",tag:"Pin dan Buku Yasin",quote:"Cover Buku Yasin bagus banget, edit desain gampang dan bisa online.",source:"Ulasan Google · Local Guide"},
+    {name:"Kathrien Devijanny",date:"32 minggu yang lalu",tag:"Cetak Stempel Flash",quote:"Tlm ksh banyak mas! utk fast respons dan cepat pengerjaan stempel flash nya dg hasil yg memuaskan dan rapih, sukses...",source:"Ulasan Google · Local Guide"},
+    {name:"Sadam Husain",date:"38 minggu yang lalu",tag:"Cetak Spanduk",quote:"Cepet dan murah pula, hasilnya juga bagus",source:"Ulasan Google · Foto spanduk disertakan pelanggan"},
+    {name:"Ragil Gunawan",date:"14 November 2025",tag:"Berbagai Produk Percetakan",quote:"cetak disini bagus hasilnya bisa cetak apa aja media cetakan yg dibutuhkan spt spanduk, banner, pin, buku yasin, godybag, mug dan yg lainnya kerjaan cepat, aman terpercaya",source:"Ulasan Google · Foto hasil cetak disertakan pelanggan"},
+    {name:"Yayasan Bait AL Hasan",date:"14 Agustus 2025",tag:"Pemesanan Berulang",quote:"Alhamdulillah sudah beberapa pesan sesuai dengan keinginan dan hasil memuaskan! Waktu pengerjaan tidak terlalu lama, hasil print bagus. Terima kasih Advistama Printing",source:"Ulasan Google"},
+    {name:"060_ Iman Padilah",date:"15 Juli 2023",tag:"Cetak ID Card",quote:"Pelayanan sangat baik, cepet, ramah tapi dah pokonya, Recommended banget deh buat temen temen temen yang mau cetak id card, kartu undangan sampe yasin",source:"Ulasan Google · Tanggapan pemilik turut ditampilkan"},
+    {name:"Opie Opie",date:"17 September 2022",tag:"Cetak Undangan",quote:"Alhamdulillah... semua beres. Senang bikin undangan di sini..Advistama Printing. bapak nya ramah, enak orang nya apa yang kita mau selalu di bantu sampai tuntas. Dan undangan hasil nya Oke.. tambah dapat free undangan virtual..semoga sukses selalu yaa..untuk ADIVISTAMA PRINTING.",source:"Ulasan Google · Tanggapan pemilik turut ditampilkan"},
+    {name:"Kang Rizal",date:"24 Februari 2025",tag:"Langganan Perusahaan",quote:"Sangat puas belanja dan mempercayakan percetakan disini top markotop sudah langganan perusahaan saya dengan Advistama",source:"Ulasan Google · Local Guide"}
+  ];
+  if (document.getElementById("ulasan-pelanggan-advistama")) return;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const style = document.createElement("style");
+  style.textContent = `
+    #ulasan-pelanggan-advistama{padding:76px 0;background:#f3f6f8;color:#102a43}
+    #ulasan-pelanggan-advistama .review-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+    #ulasan-pelanggan-advistama .review-kicker{color:#b8872b;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
+    #ulasan-pelanggan-advistama h2{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0;color:#102a43}
+    #ulasan-pelanggan-advistama .review-lead{max-width:390px;color:#617181;line-height:1.7;font-size:14px;margin:0}
+    #ulasan-pelanggan-advistama .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    #ulasan-pelanggan-advistama .review-card{background:#fff;border:1px solid #e2e8ed;border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(16,42,67,.06);display:flex;flex-direction:column;min-width:0}
+    #ulasan-pelanggan-advistama .review-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    #ulasan-pelanggan-advistama .review-name{font-weight:800;color:#102a43;font-size:16px}
+    #ulasan-pelanggan-advistama .review-date{font-size:11px;color:#87939d;margin-top:4px}
+    #ulasan-pelanggan-advistama .review-stars{color:#d69b2b;letter-spacing:2px;white-space:nowrap}
+    #ulasan-pelanggan-advistama .review-tag{display:inline-block;align-self:flex-start;margin:14px 0 10px;padding:6px 11px;border-radius:30px;background:#f8f1e3;color:#91671f;font-size:11px;font-weight:700}
+    #ulasan-pelanggan-advistama .review-quote{font-size:13px;line-height:1.8;color:#435466;margin:0}
+    #ulasan-pelanggan-advistama .review-source{font-size:10px;color:#89949d;border-top:1px solid #edf0f2;padding-top:11px;margin-top:15px}
+    @media(max-width:680px){#ulasan-pelanggan-advistama{padding:55px 0}#ulasan-pelanggan-advistama .review-intro{display:block}#ulasan-pelanggan-advistama .review-lead{margin-top:14px}#ulasan-pelanggan-advistama .review-grid{grid-template-columns:1fr}#ulasan-pelanggan-advistama .review-card{padding:19px}}
+  `;
+  document.head.appendChild(style);
+  const section = document.createElement("section");
+  section.id = "ulasan-pelanggan-advistama";
+  section.innerHTML = `
+    <div class="container">
+      <div class="review-intro">
+        <div><div class="review-kicker">TESTIMONI PELANGGAN</div><h2>Dipercaya Pelanggan,<br>Jadi Pilihan Cetak.</h2></div>
+        <p class="review-lead">Terima kasih atas kepercayaan pelanggan kepada ADVISTAMA PRINTING. Berikut kumpulan ulasan yang dibagikan melalui Google.</p>
+      </div>
+      <div class="review-grid">${reviews.map(r => `
+        <article class="review-card">
+          <div class="review-top"><div><div class="review-name">${esc(r.name)}</div>${r.date ? `<div class="review-date">${esc(r.date)}</div>` : ""}</div><div class="review-stars" aria-label="5 dari 5 bintang">★★★★★</div></div>
+          <span class="review-tag">${esc(r.tag)}</span>
+          <p class="review-quote">“${esc(r.quote)}”</p>
+          <div class="review-source">${esc(r.source)}</div>
+        </article>`).join("")}</div>
+      <p style="font-size:11px;color:#7d8994;margin:18px 0 0">Kutipan disusun berdasarkan screenshot ulasan yang diberikan pelanggan.</p>
+    </div>`;
+  const footer = document.querySelector("footer");
+  if (footer) footer.parentNode.insertBefore(section, footer);
+  else document.body.appendChild(section);
+  const nav = document.querySelector(".main-nav");
+  if (nav && !nav.querySelector('a[href="#ulasan-pelanggan-advistama"]')) {
+    const link = document.createElement("a");
+    link.href = "#ulasan-pelanggan-advistama";
+    link.textContent = "Ulasan";
+    link.addEventListener("click", () => {nav.classList.remove("open"); const t=document.querySelector(".menu-toggle"); if(t)t.setAttribute("aria-expanded","false");});
+    nav.appendChild(link);
+  }
+})();
