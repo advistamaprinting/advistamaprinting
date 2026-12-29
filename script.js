@@ -76,29 +76,29 @@ renderFilters(); renderProducts();
     {name:"Opie Opie",date:"17 September 2022",tag:"Cetak Undangan",quote:"Alhamdulillah... semua beres. Senang bikin undangan di sini..Advistama Printing. bapak nya ramah, enak orang nya apa yang kita mau selalu di bantu sampai tuntas. Dan undangan hasil nya Oke.. tambah dapat free undangan virtual..semoga sukses selalu yaa..untuk ADIVISTAMA PRINTING.",source:"Ulasan Google · Tanggapan pemilik turut ditampilkan"},
     {name:"Kang Rizal",date:"24 Februari 2025",tag:"Langganan Perusahaan",quote:"Sangat puas belanja dan mempercayakan percetakan disini top markotop sudah langganan perusahaan saya dengan Advistama",source:"Ulasan Google · Local Guide"}
   ];
-  if (document.getElementById("ulasan-pelanggan-advistama")) return;
+  if (document.getElementById("ulasan")) return;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const style = document.createElement("style");
   style.textContent = `
-    #ulasan-pelanggan-advistama{padding:76px 0;background:#f3f6f8;color:#102a43}
-    #ulasan-pelanggan-advistama .review-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
-    #ulasan-pelanggan-advistama .review-kicker{color:#b8872b;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
-    #ulasan-pelanggan-advistama h2{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0;color:#102a43}
-    #ulasan-pelanggan-advistama .review-lead{max-width:390px;color:#617181;line-height:1.7;font-size:14px;margin:0}
-    #ulasan-pelanggan-advistama .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    #ulasan-pelanggan-advistama .review-card{background:#fff;border:1px solid #e2e8ed;border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(16,42,67,.06);display:flex;flex-direction:column;min-width:0}
-    #ulasan-pelanggan-advistama .review-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-    #ulasan-pelanggan-advistama .review-name{font-weight:800;color:#102a43;font-size:16px}
-    #ulasan-pelanggan-advistama .review-date{font-size:11px;color:#87939d;margin-top:4px}
-    #ulasan-pelanggan-advistama .review-stars{color:#d69b2b;letter-spacing:2px;white-space:nowrap}
-    #ulasan-pelanggan-advistama .review-tag{display:inline-block;align-self:flex-start;margin:14px 0 10px;padding:6px 11px;border-radius:30px;background:#f8f1e3;color:#91671f;font-size:11px;font-weight:700}
-    #ulasan-pelanggan-advistama .review-quote{font-size:13px;line-height:1.8;color:#435466;margin:0}
-    #ulasan-pelanggan-advistama .review-source{font-size:10px;color:#89949d;border-top:1px solid #edf0f2;padding-top:11px;margin-top:15px}
-    @media(max-width:680px){#ulasan-pelanggan-advistama{padding:55px 0}#ulasan-pelanggan-advistama .review-intro{display:block}#ulasan-pelanggan-advistama .review-lead{margin-top:14px}#ulasan-pelanggan-advistama .review-grid{grid-template-columns:1fr}#ulasan-pelanggan-advistama .review-card{padding:19px}}
+    #ulasan{padding:76px 0;background:#f3f6f8;color:#102a43}
+    #ulasan .review-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+    #ulasan .review-kicker{color:#b8872b;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
+    #ulasan h2{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0;color:#102a43}
+    #ulasan .review-lead{max-width:390px;color:#617181;line-height:1.7;font-size:14px;margin:0}
+    #ulasan .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    #ulasan .review-card{background:#fff;border:1px solid #e2e8ed;border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(16,42,67,.06);display:flex;flex-direction:column;min-width:0}
+    #ulasan .review-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    #ulasan .review-name{font-weight:800;color:#102a43;font-size:16px}
+    #ulasan .review-date{font-size:11px;color:#87939d;margin-top:4px}
+    #ulasan .review-stars{color:#d69b2b;letter-spacing:2px;white-space:nowrap}
+    #ulasan .review-tag{display:inline-block;align-self:flex-start;margin:14px 0 10px;padding:6px 11px;border-radius:30px;background:#f8f1e3;color:#91671f;font-size:11px;font-weight:700}
+    #ulasan .review-quote{font-size:13px;line-height:1.8;color:#435466;margin:0}
+    #ulasan .review-source{font-size:10px;color:#89949d;border-top:1px solid #edf0f2;padding-top:11px;margin-top:15px}
+    @media(max-width:680px){#ulasan{padding:55px 0}#ulasan .review-intro{display:block}#ulasan .review-lead{margin-top:14px}#ulasan .review-grid{grid-template-columns:1fr}#ulasan .review-card{padding:19px}}
   `;
   document.head.appendChild(style);
   const section = document.createElement("section");
-  section.id = "ulasan-pelanggan-advistama";
+  section.id = "ulasan";
   section.innerHTML = `
     <div class="container">
       <div class="review-intro">
@@ -118,9 +118,9 @@ renderFilters(); renderProducts();
   if (footer) footer.parentNode.insertBefore(section, footer);
   else document.body.appendChild(section);
   const nav = document.querySelector(".main-nav");
-  if (nav && !nav.querySelector('a[href="#ulasan-pelanggan-advistama"]')) {
+  if (nav && !Array.from(nav.querySelectorAll("a")).some(a => /ulasan/i.test(a.textContent) || /ulasan/i.test(a.getAttribute("href") || ""))) {
     const link = document.createElement("a");
-    link.href = "#ulasan-pelanggan-advistama";
+    link.href = "#ulasan";
     link.textContent = "Ulasan";
     link.addEventListener("click", () => {nav.classList.remove("open"); const t=document.querySelector(".menu-toggle"); if(t)t.setAttribute("aria-expanded","false");});
     nav.appendChild(link);
